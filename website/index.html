@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDY FIZYO - Modern Physiotherapy Clinic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        /* Therapists Section */
+        .therapists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .therapist-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .therapist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .therapist-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .therapist-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .specialization {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .therapist-details {
+            text-align: left;
+            color: var(--gray);
+            margin-top: 1rem;
+        }
+
+        /* Treatments Section */
+        .treatments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .treatment-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .treatment-card:hover {
+            transform: scale(1.05);
+        }
+
+        .treatment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .treatment-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Booking Section */
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Chatbot */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .bot-message {
+            background: #f1f5f9;
+            align-self: flex-start;
+        }
+
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+        }
+
+        .chatbot-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Appointment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .confirm-btn {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🏥 MDY FIZYO</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#therapists">Therapists</a></li>
+                <li><a href="#treatments">Treatments</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+            <a href="#booking" class="cta-btn">Book Appointment</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to MDY FIZYO</h1>
+            <p>Your journey to recovery starts here. Expert physiotherapy care with modern digital convenience.</p>
+            <a href="#booking" class="cta-btn" style="display: inline-block; margin-top: 1rem;">Schedule Your Visit</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Our Clinic</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Our Mission</h3>
+                <p>At MDY FIZYO, we are committed to providing exceptional physiotherapy services that help our patients regain mobility, reduce pain, and improve their quality of life. Our modern approach combines proven therapeutic techniques with cutting-edge technology.</p>
+                
+                <h3>Our Vision</h3>
+                <p>We envision a world where everyone has access to quality physiotherapy care. Through our digital platform, we're making healthcare more accessible, efficient, and patient-centered.</p>
+                
+                <h3>Why Choose Us?</h3>
+                <p>✓ Expert physiotherapists with years of experience<br>
+                ✓ Modern, state-of-the-art facilities<br>
+                ✓ Personalized treatment plans<br>
+                ✓ Easy online booking and reminders<br>
+                ✓ Patient-focused care approach</p>
+            </div>
+            <div>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 400px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 5rem;">
+                    🏥
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Therapists Section -->
+    <section id="therapists">
+        <h2>Our Expert Therapists</h2>
+        <div class="therapists-grid">
+            <div class="therapist-card">
+                <div class="therapist-img">👨‍⚕️</div>
+                <h3>Dr. Mehmet Demir</h3>
+                <p class="specialization">Sports Physiotherapy Specialist</p>
+                <div class="therapist-details">
+                    <p><strong>Education:</strong> Istanbul University, PT PhD</p>
+                    <p><strong>Experience:</strong> 12 years</p>
+                    <p><strong>Working Hours:</strong> Mon-Fri, 9:00-17:00</p>
+                </div>
+            </div>
+            <div class="therapist-card">
+                <div class="therapist-img">👩‍⚕️</div>
+                <h3>Dr. Ayşe Yılmaz</h3>
+                <p class="specialization">Orthopedic Rehabilitation</p>
+                <div class="therapist-details">
+                    <p><strong>Education:</strong> Hacettepe University, PT MSc</p>
+                    <p><strong>Experience:</strong> 8 years</p>
+                    <p><strong>Working Hours:</strong> Tue-Sat, 10:00-18:00</p>
+                </div>
+            </div>
+            <div class="therapist-card">
+                <div class="therapist-img">👨‍⚕️</div>
+                <h3>Dr. Can Öztürk</h3>
+                <p class="specialization">Manual Therapy Expert</p>
+                <div class="therapist-details">
+                    <p><strong>Education:</strong> Ankara University, PT</p>
+                    <p><strong>Experience:</strong> 10 years</p>
+                    <p><strong>Working Hours:</strong> Mon-Fri, 8:00-16:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section id="treatments">
+        <h2>Our Treatments</h2>
+        <div class="treatments-grid">
+            <div class="treatment-card">
+                <div class="treatment-icon">🦴</div>
+                <h3>Scoliosis Rehabilitation</h3>
+                <p>Specialized treatment program for spinal curvature correction and pain management.</p>
+                <p><strong>Price:</strong> 500 TL per session</p>
+            </div>
+            <div class="treatment-card">
+                <div class="treatment-icon">💆</div>
+                <h3>Neck Hernia Therapy</h3>
+                <p>Comprehensive approach to cervical disc problems with advanced therapeutic techniques.</p>
+                <p><strong>Price:</strong> 600 TL per session</p>
+            </div>
+            <div class="treatment-card">
+                <div class="treatment-icon">✋</div>
+                <h3>Manual Therapy</h3>
+                <p>Hands-on treatment for joint and soft tissue mobilization.</p>
+                <p><strong>Price:</strong> 450 TL per session</p>
+            </div>
+            <div class="treatment-card">
+                <div class="treatment-icon">⚡</div>
+                <h3>Sports Injury Recovery</h3>
+                <p>Fast-track rehabilitation for athletes and active individuals.</p>
+                <p><strong>Price:</strong> 550 TL per session</p>
+            </div>
+            <div class="treatment-card">
+                <div class="treatment-icon">🧘</div>
+                <h3>Post-Operative Care</h3>
+                <p>Structured recovery programs following orthopedic surgeries.</p>
+                <p><strong>Price:</strong> 700 TL per session</p>
+            </div>
+            <div class="treatment-card">
+                <div class="treatment-icon">💪</div>
+                <h3>Chronic Pain Management</h3>
+                <p>Long-term solutions for persistent musculoskeletal pain.</p>
+                <p><strong>Price:</strong> 500 TL per session</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking">
+        <h2>Book Your Appointment</h2>
+        <form class="booking-form" id="bookingForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="treatment">Select Treatment *</label>
+                <select id="treatment" required>
+                    <option value="">Choose a treatment</option>
+                    <option value="scoliosis">Scoliosis Rehabilitation</option>
+                    <option value="neck">Neck Hernia Therapy</option>
+                    <option value="manual">Manual Therapy</option>
+                    <option value="sports">Sports Injury Recovery</option>
+                    <option value="postop">Post-Operative Care</option>
+                    <option value="chronic">Chronic Pain Management</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date">Preferred Date *</label>
+                <input type="date" id="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Preferred Time *</label>
+                <input type="time" id="time" required>
+            </div>
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" rows="4" placeholder="Any specific concerns or requirements..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Book Appointment</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MDY FIZYO - All Rights Reserved</p>
+        <p>📍 Istanbul, Turkey | 📞 +90 555 123 4567 | ✉️ info@mdyfizyo.com</p>
+    </footer>
+
+    <!-- Chatbot -->
+    <button class="chatbot-btn" id="chatbotBtn">💬</button>
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>MDY FIZYO Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! I'm your MDY FIZYO virtual assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="chatSend">Send</button>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <h3>Appointment Confirmed! ✅</h3>
+            <p id="appointmentDetails"></p>
+            <p>You will receive a reminder 24 hours before your appointment.</p>
+            <div class="modal-actions">
+                <button class="confirm-btn" id="confirmBtn">Confirm</button>
+                <button class="cancel-btn" id="cancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chatbot functionality
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        function addMessage(text, isUser) {
+            const msg = document.createElement('div');
+            msg.className = isUser ? 'message user-message' : 'message bot-message';
+            msg.textContent = text;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(input) {
+            input = input.toLowerCase();
+            
+            if (input.includes('appointment') || input.includes('book')) {
+                return "You can book an appointment by clicking the 'Book Appointment' button or scrolling to our booking section. We'll send you a reminder 24 hours before!";
+            } else if (input.includes('treatment') || input.includes('service')) {
+                return "We offer various treatments including Scoliosis Rehabilitation, Neck Hernia Therapy, Manual Therapy, Sports Injury Recovery, and more. Check our Treatments section for details!";
+            } else if (input.includes('price') || input.includes('cost')) {
+                return "Our treatment prices range from 450 TL to 700 TL per session. Visit the Treatments section for specific pricing.";
+            } else if (input.includes('therapist') || input.includes('doctor')) {
+                return "We have expert physiotherapists including Dr. Mehmet Demir (Sports Specialist), Dr. Ayşe Yılmaz (Orthopedic), and Dr. Can Öztürk (Manual Therapy). Check our Therapists section!";
+            } else if (input.includes('hour') || input.includes('time')) {
+                return "Our clinic is open Monday to Saturday with varying hours. Most therapists work 9:00-18:00. You can see specific schedules in the Therapists section.";
+            } else if (input.includes('location') || input.includes('address')) {
+                return "We're located in Istanbul, Turkey. For exact address details, please contact us at +90 555 123 4567.";
+            } else if (input.includes('hi') || input.includes('hello')) {
+                return "Hello! How can I assist you today? I can help with booking, treatments, pricing, or any other questions!";
+            } else {
+                return "I'm here to help! You can ask me about appointments, treatments, pricing, our therapists, or working hours. What would you like to know?";
+            }
+        }
+
+        chatSend.addEventListener('click', () => {
+            const input = chatInput.value.trim();
+            if (input) {
+                addMessage(input, true);
+                chatInput.value = '';
+                
+                setTimeout(() => {
+                    const response = getBotResponse(input);
+                    addMessage(response, false);
+                }, 500);
+            }
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                chatSend.click();
+            }
+        });
+
+        // Booking form
+        const bookingForm = document.getElementById('bookingForm');
+        const appointmentModal = document.getElementById('appointmentModal');
+        const appointmentDetails = document.getElementById('appointmentDetails');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const treatment = document.getElementById('treatment').options[document.getElementById('treatment').selectedIndex].text;
+            
+            appointmentDetails.innerHTML = `
+                <strong>Patient:</strong> ${name}<br>
+                <strong>Treatment:</strong> ${treatment}<br>
+                <strong>Date:</strong> ${date}<br>
+                <strong>Time:</strong> ${time}
+            `;
+            
+            appointmentModal.classList.add('active');
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            alert('✅ Your appointment has been confirmed! You will receive a reminder 24 hours before.');
+            appointmentModal.classList.remove('active');
+            bookingForm.reset();
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                alert('❌ Appointment cancelled.');
+                appointmentModal.classList.remove('active');
+                bookingForm.reset();
+            }
+        });
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDY FIZYO - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-info {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--dark);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--light);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+        }
+
+        .logout-btn {
+            margin: 1rem 1.5rem;
+            padding: 0.8rem;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: calc(100% - 3rem);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .search-box {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            width: 300px;
+            font-size: 1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .data-table tr:hover {
+            background: var(--light);
+        }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Calendar View */
+        .calendar-container {
+            margin-top: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calendar-day:hover {
+            background: var(--light);
+        }
+
+        .calendar-day.has-appointment {
+            background: #dbeafe;
+            border-color: var(--primary);
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .appointment-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>🏥 MDY FIZYO</h1>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--gray);">Admin Panel</h2>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required value="admin@mdyfizyo.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required value="admin123">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.9rem;">
+                Demo: admin@mdyfizyo.com / admin123
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏥 MDY FIZYO</h2>
+                <div class="user-info" id="userInfo">Admin Panel</div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-section="appointments">
+                    <span class="nav-icon">📅</span>
+                    <span>Appointments</span>
+                </div>
+                <div class="nav-item" data-section="patients">
+                    <span class="nav-icon">👥</span>
+                    <span>Patients</span>
+                </div>
+                <div class="nav-item" data-section="therapists">
+                    <span class="nav-icon">👨‍⚕️</span>
+                    <span>Therapists</span>
+                </div>
+                <div class="nav-item" data-section="calendar">
+                    <span class="nav-icon">📆</span>
+                    <span>Calendar</span>
+                </div>
+                <div class="nav-item" data-section="treatments">
+                    <span class="nav-icon">💊</span>
+                    <span>Treatments</span>
+                </div>
+            </nav>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <input type="text" class="search-box" placeholder="Search..." id="searchBox">
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 id="totalPatients">0</h3>
+                            <p>Total Patients</p>
+                        </div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 id="todayAppointments">0</h3>
+                            <p>Today's Appointments</p>
+                        </div>
+                        <div class="stat-icon">📅</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 id="pendingAppointments">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 id="totalAppointments">0</h3>
+                            <p>Total Appointments</p>
+                        </div>
+                        <div class="stat-icon">📊</div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Recent Appointments</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Therapist</th>
+                            <th>Treatment</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentAppointments">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Appointments Section -->
+            <div class="content-section" id="appointments">
+                <div class="section-header">
+                    <h2>All Appointments</h2>
+                    <button class="btn btn-primary" onclick="openModal('appointmentModal')">
+                        + New Appointment
+                    </button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Therapist</th>
+                            <th>Treatment</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTable">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 2rem;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Patients Section -->
+            <div class="content-section" id="patients">
+                <div class="section-header">
+                    <h2>Patient Records</h2>
+                    <button class="btn btn-primary" onclick="openModal('patientModal')">
+                        + Add Patient
+                    </button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registered</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsTable">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Therapists Section -->
+            <div class="content-section" id="therapists">
+                <div class="section-header">
+                    <h2>Therapists</h2>
+                    <button class="btn btn-primary" onclick="openModal('therapistModal')">
+                        + Add Therapist
+                    </button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Specialization</th>
+                            <th>Experience</th>
+                            <th>Working Hours</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="therapistsTable">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 2rem;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Calendar Section -->
+            <div class="content-section" id="calendar">
+                <div class="section-header">
+                    <h2>Appointment Calendar</h2>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 id="currentMonth">November 2025</h3>
+                        <div class="calendar-nav">
+                            <button class="btn btn-sm btn-primary" onclick="previousMonth()">← Previous</button>
+                            <button class="btn btn-sm btn-primary" onclick="nextMonth()">Next →</button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatments Section -->
+            <div class="content-section" id="treatments">
+                <div class="section-header">
+                    <h2>Treatment Services</h2>
+                    <button class="btn btn-primary" onclick="openModal('treatmentModal')">
+                        + Add Treatment
+                    </button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="treatmentsTable">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 2rem;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Patient Modal -->
+    <div class="modal" id="patientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Patient</h3>
+                <button class="close-modal" onclick="closeModal('patientModal')">×</button>
+            </div>
+            <form id="patientForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dateOfBirth">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea name="address" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Medical History</label>
+                    <textarea name="medicalHistory" rows="4"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-danger" onclick="closeModal('patientModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Appointment</h3>
+                <button class="close-modal" onclick="closeModal('appointmentModal')">×</button>
+            </div>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label>Patient *</label>
+                    <select name="patientId" id="patientSelect" required>
+                        <option value="">Select Patient</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Therapist *</label>
+                    <select name="therapistId" id="therapistSelect" required>
+                        <option value="">Select Therapist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Treatment *</label>
+                    <select name="treatment" required>
+                        <option value="">Select Treatment</option>
+                        <option value="Scoliosis Rehabilitation">Scoliosis Rehabilitation</option>
+                        <option value="Neck Hernia Therapy">Neck Hernia Therapy</option>
+                        <option value="Manual Therapy">Manual Therapy</option>
+                        <option value="Sports Injury Recovery">Sports Injury Recovery</option>
+                        <option value="Post-Operative Care">Post-Operative Care</option>
+                        <option value="Chronic Pain Management">Chronic Pain Management</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time *</label>
+                    <input type="time" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea name="notes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-danger" onclick="closeModal('appointmentModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mock Data Storage
+        let mockData = {
+            patients: [
+                { id: 1, name: 'Ahmet Yılmaz', email: 'ahmet@example.com', phone: '+90 555 111 2233', dateOfBirth: '1985-03-15', createdAt: '2025-01-15' },
+                { id: 2, name: 'Ayşe Demir', email: 'ayse@example.com', phone: '+90 555 222 3344', dateOfBirth: '1990-07-22', createdAt: '2025-02-10' },
+                { id: 3, name: 'Mehmet Kaya', email: 'mehmet@example.com', phone: '+90 555 333 4455', dateOfBirth: '1978-11-30', createdAt: '2025-02-20' }
+            ],
+            therapists: [
+                { id: 1, name: 'Dr. Mehmet Demir', specialization: 'Sports Physiotherapy', experience: 12, workingHours: 'Mon-Fri, 9:00-17:00' },
+                { id: 2, name: 'Dr. Ayşe Yılmaz', specialization: 'Orthopedic Rehabilitation', experience: 8, workingHours: 'Tue-Sat, 10:00-18:00' },
+                { id: 3, name: 'Dr. Can Öztürk', specialization: 'Manual Therapy', experience: 10, workingHours: 'Mon-Fri, 8:00-16:00' }
+            ],
+            appointments: [
+                { id: 1, patientId: 1, patientName: 'Ahmet Yılmaz', therapistId: 1, therapistName: 'Dr. Mehmet Demir', treatment: 'Scoliosis Rehabilitation', date: '2025-11-05', time: '10:00', status: 'confirmed' },
+                { id: 2, patientId: 2, patientName: 'Ayşe Demir', therapistId: 2, therapistName: 'Dr. Ayşe Yılmaz', treatment: 'Neck Hernia Therapy', date: '2025-11-03', time: '14:00', status: 'pending' },
+                { id: 3, patientId: 3, patientName: 'Mehmet Kaya', therapistId: 3, therapistName: 'Dr. Can Öztürk', treatment: 'Manual Therapy', date: '2025-11-04', time: '11:30', status: 'confirmed' }
+            ],
+            treatments: [
+                { id: 1, name: 'Scoliosis Rehabilitation', description: 'Spinal curvature correction', price: 500, duration: 60 },
+                { id: 2, name: 'Neck Hernia Therapy', description: 'Cervical disc problems', price: 600, duration: 45 },
+                { id: 3, name: 'Manual Therapy', description: 'Joint mobilization', price: 450, duration: 50 }
+            ]
+        };
+
+        // Auth State
+        let currentUser = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            setupEventListeners();
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('adminToken');
+            if (token) {
+                currentUser = { name: 'Admin User', email: 'admin@mdyfizyo.com', role: 'admin' };
+                showDashboard();
+            }
+        }
+
+        function setupEventListeners() {
+            // Login
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => switchSection(item.dataset.section));
+            });
+            
+            // Forms
+            document.getElementById('patientForm').addEventListener('submit', handlePatientSubmit);
+            document.getElementById('appointmentForm').addEventListener('submit', handleAppointmentSubmit);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Mock authentication
+            if (email === 'admin@mdyfizyo.com' && password === 'admin123') {
+                localStorage.setItem('adminToken', 'mock-token-123');
+                currentUser = { name: 'Admin User', email, role: 'admin' };
+                showAlert('loginAlert', 'Login successful!', 'success');
+                setTimeout(() => showDashboard(), 1000);
+            } else {
+                showAlert('loginAlert', 'Invalid credentials', 'danger');
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('adminToken');
+            current }
+                
